@@ -1,0 +1,8 @@
+{
+  "name": "bear-research-axios-snapshot",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "axios": "1.22.0"
+  }
+}

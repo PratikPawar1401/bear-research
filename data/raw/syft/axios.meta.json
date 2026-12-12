@@ -1,0 +1,9 @@
+{
+  "scanned_at_utc": "2026-12-12T11:59:34.898216+00:00",
+  "syft_version_output": "Application:   syft\nVersion:       1.57.2\nBuildDate:     2026-11-16T19:32:58Z\nGitCommit:     Homebrew\nGitDescription: [not provided]\nPlatform:      darwin/arm64\nGoVersion:     go1.27.4\nCompiler:      gc\nSchemaVersion: 16.1.13",
+  "target": "data/targets/axios",
+  "lockfile": "data/targets/axios/package-lock.json",
+  "lockfile_sha256": "c130e2071920ff18dda5ddc9eb2ce4ea5eba2640f817eae6a87012fe7eecb7ba",
+  "artifact_count": 27,
+  "relationship_count": 93
+}

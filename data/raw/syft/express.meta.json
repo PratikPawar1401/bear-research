@@ -1,0 +1,9 @@
+{
+  "scanned_at_utc": "2026-12-12T11:59:33.896883+00:00",
+  "syft_version_output": "Application:   syft\nVersion:       1.57.2\nBuildDate:     2026-11-16T19:32:58Z\nGitCommit:     Homebrew\nGitDescription: [not provided]\nPlatform:      darwin/arm64\nGoVersion:     go1.27.4\nCompiler:      gc\nSchemaVersion: 16.1.13",
+  "target": "data/targets/express",
+  "lockfile": "data/targets/express/package-lock.json",
+  "lockfile_sha256": "5e6b50ba551b0d77b109d55d6f6c88525267e729ab7dd7bad28fb004000a3166",
+  "artifact_count": 66,
+  "relationship_count": 257
+}

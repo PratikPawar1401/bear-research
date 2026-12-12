@@ -1,0 +1,9 @@
+{
+  "scanned_at_utc": "2026-12-12T11:59:31.890352+00:00",
+  "syft_version_output": "Application:   syft\nVersion:       1.57.2\nBuildDate:     2026-11-16T19:32:58Z\nGitCommit:     Homebrew\nGitDescription: [not provided]\nPlatform:      darwin/arm64\nGoVersion:     go1.27.4\nCompiler:      gc\nSchemaVersion: 16.1.13",
+  "target": "data/targets/requests",
+  "lockfile": "data/targets/requests/uv.lock",
+  "lockfile_sha256": "1976b642287cb6a04842a8635b53dff8708ab9da5ff1f1d4bc1b13ea7d99b2f0",
+  "artifact_count": 6,
+  "relationship_count": 17
+}

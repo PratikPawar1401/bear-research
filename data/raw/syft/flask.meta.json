@@ -1,0 +1,9 @@
+{
+  "scanned_at_utc": "2026-12-12T11:59:32.920517+00:00",
+  "syft_version_output": "Application:   syft\nVersion:       1.57.2\nBuildDate:     2026-11-16T19:32:58Z\nGitCommit:     Homebrew\nGitDescription: [not provided]\nPlatform:      darwin/arm64\nGoVersion:     go1.27.4\nCompiler:      gc\nSchemaVersion: 16.1.13",
+  "target": "data/targets/flask",
+  "lockfile": "data/targets/flask/uv.lock",
+  "lockfile_sha256": "aa93aa7e12b938372d8262c380f03edf9625a2e2a9b4f664558c9284ecf2bbcf",
+  "artifact_count": 8,
+  "relationship_count": 25
+}

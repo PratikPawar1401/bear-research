@@ -1,0 +1,4 @@
+# Local notebook kernel, plots, and PyPI version normalization audit.
+ipykernel==7.4.0
+matplotlib==3.11.2
+packaging==26.4

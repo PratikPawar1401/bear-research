@@ -1,0 +1,5 @@
+{
+  "url": "https://api.osv.dev/v1/querybatch",
+  "retrieved_at_utc": "2026-12-12T11:13:45.037955+00:00",
+  "purpose": "Known-vulnerable query-path control; excluded from the research sample"
+}

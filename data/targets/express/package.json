@@ -1,0 +1,8 @@
+{
+  "name": "bear-research-express-snapshot",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

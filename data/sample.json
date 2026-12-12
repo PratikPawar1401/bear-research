@@ -1,0 +1,6 @@
+[
+  {"id":"requests","ecosystem":"PyPI","package":"requests","version":"2.34.2","repository":"github.com/psf/requests","reason":"Established Python HTTP library; small runtime graph"},
+  {"id":"flask","ecosystem":"PyPI","package":"flask","version":"3.1.3","repository":"github.com/pallets/flask","reason":"Established Python web framework; manageable runtime graph"},
+  {"id":"express","ecosystem":"npm","package":"express","version":"5.3.0","repository":"github.com/expressjs/express","reason":"Established Node web framework; larger dependency graph"},
+  {"id":"axios","ecosystem":"npm","package":"axios","version":"1.22.0","repository":"github.com/axios/axios","reason":"Established Node HTTP client; manageable graph; preselected candidate"}
+]
