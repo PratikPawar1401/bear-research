@@ -22,4 +22,6 @@
 
 - Added an offline comparison of archived deps.dev edges with dependency edges reconstructed from pinned npm and `uv` lockfiles. It writes `data/processed/graph_source_summary.csv` and `data/processed/graph_edge_comparison.csv`.
 - Both PyPI roots have full edge agreement after version normalization. In each npm root, all lockfile edges agree by package name; versioned differences center on `get-intrinsic`, plus three deps.dev-only package-name edges. These are source differences, not security findings.
-- Added focused parser and comparison tests. Seven tests pass in total.
+- Added focused parser and comparison tests.
+- Added extended EDA tables for Scorecard check availability, depth-limited visibility under both graph sources, and npm shared-dependency sensitivity. Notebook 04 generates four figures from the checked-in CSVs; the interpretation is in `research/extended-eda.md`.
+- Ten focused tests pass in total. The sample remains four selected releases, with zero public OSV matches; no ecosystem-level conclusion or Scorecard/OSV relationship is claimed.

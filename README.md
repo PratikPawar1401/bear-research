@@ -42,6 +42,14 @@ We adapted the *implicitly trusted packages* and *package reach* ideas in [Zimme
 
 ![Shortest paths to shared npm versions](figures/shared-package-depth.png)
 
+## Extended exploratory analysis
+
+The [fourth notebook](notebooks/04_evidence_sensitivity_eda.ipynb) examines Scorecard check availability, dependency depth, graph-source agreement and shared-package sensitivity. Its [short report](research/extended-eda.md) links the derived tables and all four figures. These are descriptive analyses of the four selected releases, with unavailable and absent evidence kept separate from actual zero scores.
+
+![Scorecard check coverage](figures/scorecard-check-coverage.png)
+
+![Versioned and name-level edge agreement](figures/edge-source-agreement.png)
+
 ## Reproduce locally
 
 Requirements: Python 3.13+, `uv`, Node/npm, and Syft 1.57.2. The collectors use Python's standard library. Lock targets were generated with npm 11.19.1 and uv 0.12.22; these versions and scan settings matter when comparing inventories. Nothing requires credentials. Do not install or execute historically compromised releases.
@@ -55,9 +63,10 @@ uv venv --python 3.13 .venv
 uv pip install --python .venv/bin/python -r requirements-notebook.txt
 .venv/bin/python scripts/audit_evidence.py
 .venv/bin/python scripts/compare_graph_sources.py
+.venv/bin/python -m scripts.extended_eda
 ```
 
-Open [the Scorecard notebook](notebooks/01_scorecard_eda.ipynb), [four-project EDA notebook](notebooks/02_pilot_eda.ipynb), and [paper replication notebook](notebooks/03_paper_replication.ipynb) in VS Code using `.venv/bin/python` as the kernel. The third notebook saves the displayed charts to `figures/`. Its figures were generated from the checked-in processed CSVs. If re-resolving the pinned lock targets, use `npm install --package-lock-only --ignore-scripts --omit=dev --no-audit --no-fund` for each npm target and `uv lock --no-build --python 3.13` for each PyPI target. These commands collect metadata without executing package code.
+Open [the Scorecard notebook](notebooks/01_scorecard_eda.ipynb), [four-project EDA notebook](notebooks/02_pilot_eda.ipynb), [paper replication notebook](notebooks/03_paper_replication.ipynb), and [extended EDA notebook](notebooks/04_evidence_sensitivity_eda.ipynb) in VS Code using `.venv/bin/python` as the kernel. The third and fourth notebooks save their displayed charts to `figures/`; the figures were generated from the checked-in processed CSVs. If re-resolving the pinned lock targets, use `npm install --package-lock-only --ignore-scripts --omit=dev --no-audit --no-fund` for each npm target and `uv lock --no-build --python 3.13` for each PyPI target. These commands collect metadata without executing package code.
 
 `data/sample.json` records package versions, repository mappings and selection reasons. `data/raw/` preserves API responses and Syft output with timestamps and lockfile hashes. `data/targets/` holds the pinned lock targets. `data/processed/` contains derived CSVs. The [collector](scripts/collect_pilot.py), [SBOM generator](scripts/generate_sboms.py), and [dataset builder](scripts/build_dataset.py) show how each layer was produced. The OSV control query for an older Jinja2 version is kept separate from the research sample. The [offline graph-source comparison](research/graph-source-comparison.md) reconstructs edges from the pinned lockfiles and audits them against the archived deps.dev graphs.
 
