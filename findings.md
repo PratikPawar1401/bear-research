@@ -25,6 +25,7 @@ The [paper-inspired graph analysis](research/paper-replication.md) adds path dep
 4. This sample cannot test the claim that a high Scorecard score hides vulnerable dependencies, because no sampled dependency matched OSV. It does show why these are separate measurements and why honest null results matter.
 5. The Scorecard responses have unequal check coverage: Express returned 18 checks, while the other three returned 14. `Branch-Protection` and `Signed-Releases` are unavailable in some responses. Check-level comparisons require aligned check names and explicit unavailable values; the four overall scores should not be treated as identically measured instruments.
 6. Of 17 exact npm versions shared in the deps.dev graphs, 13 also appear at that version in both separate Syft inventories. Four are affected by the source differences above. This changes the observed shared set; it does not establish a security issue in those packages.
+7. An [offline edge comparison](research/graph-source-comparison.md) reconstructs relationships from the pinned lockfiles. Both PyPI roots have full edge agreement with deps.dev after version normalization. All npm lockfile edges agree with deps.dev by package name, but versioned edges differ around `get-intrinsic@1.3.0` versus `1.3.1`, and each deps.dev graph has three additional name edges. The row-level evidence is in `data/processed/graph_edge_comparison.csv`.
 
 ## Interpretation limits
 

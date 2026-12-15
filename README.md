@@ -21,7 +21,7 @@ flowchart LR
     OSV --> Analysis
 ```
 
-Scorecard measures observable repository practices. deps.dev supplies versioned dependency nodes and relationships. Syft catalogs components in an explicit scan target. OSV matches exact package versions to public advisories. A flat SBOM cannot prove dependency edges; an OSV query with no match cannot prove a package is safe. [Technical research plan](research/framework-plan.md) details each tool and its limits.
+Scorecard measures observable repository practices. The saved deps.dev responses supply versioned dependency nodes and relationships. Syft catalogs components in an explicit scan target. OSV matches exact package versions to public advisories. A flat SBOM cannot prove dependency edges; an OSV query with no match cannot prove a package is safe. [Technical research plan](research/framework-plan.md) details each tool and its limits.
 
 ## Pilot snapshot
 
@@ -54,14 +54,15 @@ python3 scripts/analyze_graphs.py
 uv venv --python 3.13 .venv
 uv pip install --python .venv/bin/python -r requirements-notebook.txt
 .venv/bin/python scripts/audit_evidence.py
+.venv/bin/python scripts/compare_graph_sources.py
 ```
 
 Open [the Scorecard notebook](notebooks/01_scorecard_eda.ipynb), [four-project EDA notebook](notebooks/02_pilot_eda.ipynb), and [paper replication notebook](notebooks/03_paper_replication.ipynb) in VS Code using `.venv/bin/python` as the kernel. The third notebook saves the displayed charts to `figures/`. Its figures were generated from the checked-in processed CSVs. If re-resolving the pinned lock targets, use `npm install --package-lock-only --ignore-scripts --omit=dev --no-audit --no-fund` for each npm target and `uv lock --no-build --python 3.13` for each PyPI target. These commands collect metadata without executing package code.
 
-`data/sample.json` records package versions, repository mappings and selection reasons. `data/raw/` preserves API responses and Syft output with timestamps and lockfile hashes. `data/targets/` holds the pinned lock targets. `data/processed/` contains derived CSVs. The [collector](scripts/collect_pilot.py), [SBOM generator](scripts/generate_sboms.py), and [dataset builder](scripts/build_dataset.py) show how each layer was produced. The OSV control query for an older Jinja2 version is kept separate from the research sample.
+`data/sample.json` records package versions, repository mappings and selection reasons. `data/raw/` preserves API responses and Syft output with timestamps and lockfile hashes. `data/targets/` holds the pinned lock targets. `data/processed/` contains derived CSVs. The [collector](scripts/collect_pilot.py), [SBOM generator](scripts/generate_sboms.py), and [dataset builder](scripts/build_dataset.py) show how each layer was produced. The OSV control query for an older Jinja2 version is kept separate from the research sample. The [offline graph-source comparison](research/graph-source-comparison.md) reconstructs edges from the pinned lockfiles and audits them against the archived deps.dev graphs.
 
 ## Research context and next steps
 
 The [related-work notes](research/related-work.md) verify four relevant paper records and explain their relationship to this small pilot. The [evidence agreement audit](research/evidence-audit.md) adds an ecosystem-aware check of graph/SBOM identity joins: it distinguishes equivalent PyPI version spelling from actual npm resolution differences. The [incident notes](research/incident-analysis.md) use primary Axios and PyTorch accounts to show what the measurement pipeline can and cannot observe. These are educational context, not additional sample data.
 
-Next, inspect the inventory differences with ecosystem-aware version normalization and matched resolver environments. A larger, prespecified sample and historical release cohorts would be needed to investigate whether repository practices relate to inherited vulnerability exposure. GUAC could connect the records into a queryable graph after the smaller analysis is stable; it is not used to produce these findings.
+deps.dev [stopped generating new resolved graphs for newly published versions on 14 December 2026](https://blog.deps.dev/graph-deprecation/). The saved responses still reproduce this pilot; future samples need a documented graph source such as project lockfiles or build records. Next, inspect the remaining resolution differences under matched environments. A larger, prespecified sample and historical release cohorts would be needed to investigate whether repository practices relate to inherited vulnerability exposure. GUAC could connect the records into a queryable graph after the smaller analysis is stable; it is not used to produce these findings.

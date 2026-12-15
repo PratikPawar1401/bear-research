@@ -1,0 +1,5 @@
+project,depsdev_nodes,lock_nodes,shared_nodes,equivalent_spelling_nodes,depsdev_edges,lock_edges,shared_edges,depsdev_only_edges,lock_only_edges,shared_name_edges,depsdev_only_name_edges,lock_only_name_edges
+requests,4,4,4,1,4,4,4,0,0,4,0,0
+flask,6,6,6,0,8,8,8,0,0,8,0,0
+express,67,64,63,0,127,124,111,16,13,124,3,0
+axios,28,25,24,0,41,38,27,14,11,38,3,0

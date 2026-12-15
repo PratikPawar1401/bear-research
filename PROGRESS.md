@@ -12,7 +12,14 @@
 
 ## Next research steps
 
-1. Investigate the npm resolver and target differences recorded in `research/evidence-audit.md`.
-2. Extend the sample only with a prespecified selection method and archived provenance.
-3. Add historical snapshots before studying trends or comparing public advisory exposure over time.
-4. Read the remaining related papers in full before using detailed claims from them.
+1. Reconcile the remaining npm resolution differences under a matched resolver environment; the offline lockfile-edge comparison is in `research/graph-source-comparison.md`.
+2. Choose and document a future graph source now that deps.dev has stopped generating new resolved graphs for newly published versions.
+3. Extend the sample only with a prespecified selection method and archived provenance.
+4. Add historical snapshots before studying trends or comparing public advisory exposure over time.
+5. Read the remaining related papers in full before using detailed claims from them.
+
+## Update 2026-12-15
+
+- Added an offline comparison of archived deps.dev edges with dependency edges reconstructed from pinned npm and `uv` lockfiles. It writes `data/processed/graph_source_summary.csv` and `data/processed/graph_edge_comparison.csv`.
+- Both PyPI roots have full edge agreement after version normalization. In each npm root, all lockfile edges agree by package name; versioned differences center on `get-intrinsic`, plus three deps.dev-only package-name edges. These are source differences, not security findings.
+- Added focused parser and comparison tests. Seven tests pass in total.
